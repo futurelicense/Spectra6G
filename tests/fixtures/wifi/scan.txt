@@ -1,0 +1,36 @@
+BSS 02:00:00:00:00:01(on fixture0) -- associated
+	last seen: 10 ms ago
+	freq: 2452.0
+	signal: -58.00 dBm
+	SSID: FixtureNet
+	BSS Load:
+		 * station count: 7
+		 * channel utilisation: 41/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 9
+		 * secondary channel offset: no secondary
+		 * STA channel width: 20 MHz
+BSS 02:00:00:00:00:01(on fixture0)
+	freq: 5280.0
+	signal: -66.00 dBm
+	SSID: FixtureNet
+	BSS Load:
+		 * station count: 2
+		 * channel utilisation: 30/255
+	HT operation:
+		 * primary channel: 56
+		 * secondary channel offset: above
+		 * STA channel width: any
+	VHT operation:
+		 * channel width: 1 (80 MHz)
+		 * center freq segment 1: 58
+		 * center freq segment 2: 0
+BSS 02:00:00:00:00:02(on fixture0)
+	freq: 2437.0
+	signal: -71.00 dBm
+	SSID: Neighbour "A", B
+BSS 02:00:00:00:00:03(on fixture0)
+	freq: 5180.0
+	signal: -80.00 dBm
+	SSID: 

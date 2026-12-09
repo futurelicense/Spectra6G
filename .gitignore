@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.vercel
+test-results
+playwright-report
+
+# Wi-Fi collector output (contains nearby network names and hardware addresses)
+wifi-scans*.csv
+*.tsbuildinfo

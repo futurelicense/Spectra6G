@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-nav: #10243b;
+  --color-nav-2: #173250;
+  --color-spectrum: #2563eb;
+  --color-energy: #ca8a04;
+  --color-resilience: #059669;
+  --color-prediction: #7c3aed;
+  --color-critical: #dc2626;
+  --color-surface: #f8fafc;
+
+  --color-bg: var(--app-bg);
+  --color-card: var(--app-card);
+  --color-fg: var(--app-fg);
+  --color-muted: var(--app-muted);
+  --color-line: var(--app-line);
+  --color-subtle: var(--app-subtle);
+}
+
+:root {
+  --app-bg: #f8fafc;
+  --app-card: #ffffff;
+  --app-fg: #0f172a;
+  --app-muted: #475569;
+  --app-line: #e2e8f0;
+  --app-subtle: #f1f5f9;
+  color-scheme: light;
+}
+.dark {
+  --app-bg: #0b1320;
+  --app-card: #111c2d;
+  --app-fg: #e2e8f0;
+  --app-muted: #94a3b8;
+  --app-line: #22324a;
+  --app-subtle: #16233a;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-spectrum);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+
+/* Recharts in dark mode */
+.dark .recharts-cartesian-grid line { stroke: #22324a; }
+.dark .recharts-text { fill: #94a3b8; }
+.recharts-tooltip-wrapper .recharts-default-tooltip { border-radius: 8px; border-color: var(--app-line) !important; background: var(--app-card) !important; }
+
+.maplibregl-popup-content { border-radius: 10px; padding: 10px 12px; font-family: var(--font-sans); }
+
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
+
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.progress-indeterminate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(37 99 235 / .5), transparent); animation: sweep 1.2s infinite; }
